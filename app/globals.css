@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #e8a849;
+  --color-accent-dark: #c48a2f;
+  --font-sans: var(--font-baloo), "Baloo 2", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Hero background ────────────────────────────────────────── */
+.hero-bg {
+  background-image: url("/bg/scene-wide.png");
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+/* ── Hero title ────────────────────────────────────────────── */
+.hero-title {
+  font-family: var(--font-yatra), "Yatra One", ui-rounded, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 8.5vw, 7rem);
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  text-align: center;
+  padding: 0 1rem;
+  filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ── Glass surface (player — slightly whitish) ─────────────── */
+.glass {
+  border: 0.8px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* ── Glass surface (queue — grayish) ───────────────────────── */
+.glass-queue {
+  border: 0.8px solid rgba(255, 255, 255, 0.12);
+  background: rgba(30, 30, 35, 0.55);
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ── Queue scrollbar ───────────────────────────────────────── */
+.glass-queue::-webkit-scrollbar {
+  width: 6px;
+}
+.glass-queue::-webkit-scrollbar-track {
+  background: transparent;
+}
+.glass-queue::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+.glass-queue::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.glass-queue {
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-width: thin;
+}
+
+/* ── Seek bar glow ──────────────────────────────────────────── */
+.seek-fill {
+  box-shadow: 0 0 8px rgba(232, 168, 73, 0.5);
+}
+
+/* ── Vinyl spin ─────────────────────────────────────────────── */
+.vinyl-spin {
+  animation: spin 8s linear infinite;
+}
+
+/* ── Presence dot (ping) ───────────────────────────────────── */
+.presence-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(74, 222, 128);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+}
+
+.presence-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgb(74, 222, 128);
+  opacity: 0.75;
+  animation: ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ── Listener dot ───────────────────────────────────────────── */
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ── Safe area utilities ────────────────────────────────────── */
+.pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.pl-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+.pr-safe {
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
