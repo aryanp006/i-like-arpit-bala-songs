@@ -74,6 +74,17 @@ export default function Home() {
       <div className="w-full flex justify-center z-20 hero-player-wrap">
         <PlayerShell />
       </div>
+
+      {/* ── 5. Credit ────────────────────────────────────────── */}
+      <a
+        href="https://www.instagram.com/peaxe.codex?igsh=MW0wOWtvdDltYnV3dA==&igsi=MW0wOWtvdDltYnV3dA=="
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed z-30 text-white/30 hover:text-white/60 transition-colors"
+        style={{ bottom: "max(0.6rem, env(safe-area-inset-bottom))", right: "max(0.8rem, env(safe-area-inset-right))", fontSize: "7px", letterSpacing: "0.03em" }}
+      >
+        @peaxe.codex
+      </a>
     </main>
   );
 }
